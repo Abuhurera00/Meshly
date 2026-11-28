@@ -1,0 +1,11 @@
+{
+  "name": "@meshly/bridge",
+  "version": "0.1.0",
+  "description": "Runtime injected into Meshly pages: data-action, data-bind, live state",
+  "license": "MIT OR Apache-2.0",
+  "main": "./dist/bridge.js",
+  "exports": { "./bridge.js": "./dist/bridge.js", "./package.json": "./package.json" },
+  "files": ["dist"],
+  "scripts": { "build": "tsc -p tsconfig.json", "typecheck": "tsc -p tsconfig.json --noEmit" },
+  "devDependencies": { "typescript": "^5.6.3" }
+}

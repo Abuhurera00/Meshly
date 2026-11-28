@@ -1,0 +1,14 @@
+{
+  "name": "meshly",
+  "owner": { "name": "Meshly contributors" },
+  "metadata": { "description": "Meshly: give your agent a live, interactive interface on your screens." },
+  "plugins": [
+    {
+      "name": "meshly",
+      "source": "./integrations/claude-code",
+      "description": "MCP tools, the Meshly skill, and hooks that deliver page taps into the conversation live.",
+      "version": "0.1.0",
+      "license": "MIT OR Apache-2.0"
+    }
+  ]
+}

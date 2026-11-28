@@ -1,0 +1,8 @@
+{
+  "name": "meshly",
+  "version": "0.1.0",
+  "description": "Show live, interactive pages on your screens and get every tap back in the conversation.",
+  "author": { "name": "Meshly contributors" },
+  "license": "MIT OR Apache-2.0",
+  "keywords": ["ui", "mcp", "interactive", "devices", "generative-ui"]
+}

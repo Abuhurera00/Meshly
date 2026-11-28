@@ -1,0 +1,12 @@
+# Netlify: landing page for Meshly (static, no build step).
+# The display UI is NOT hosted here: it is served by the local runtime.
+[build]
+  publish = "apps/site"
+  command = "echo static site"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"

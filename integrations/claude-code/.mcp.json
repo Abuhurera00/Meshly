@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "meshly": { "command": "meshly", "args": ["mcp"] }
+  }
+}

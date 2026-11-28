@@ -1,0 +1,15 @@
+{
+  "name": "@meshly/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Meshly desktop app: the runtime plus a display window and tray icon",
+  "license": "MIT OR Apache-2.0",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build:desktop": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.9.0"
+  }
+}

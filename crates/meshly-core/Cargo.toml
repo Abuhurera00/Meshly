@@ -1,0 +1,20 @@
+[package]
+name = "meshly-core"
+description = "Storage, identity and configuration for the Meshly runtime"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+meshly-protocol.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rusqlite.workspace = true
+rand.workspace = true
+sha2.workspace = true
+hex.workspace = true
+dirs.workspace = true

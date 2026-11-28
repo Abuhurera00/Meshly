@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to Meshly</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f6f7fb; --card:#fff; --fg:#141824; --muted:#5b6275; --accent:#4f6bff; --line:#e3e6ef; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0d1017; --card:#161a24; --fg:#e8ebf3; --muted:#9097a8; --line:#262b38; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; display:grid; gap:16px; }
+  h1 { font-size: 1.6rem; margin: 0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+  .muted { color:var(--muted); }
+  .count { font-size: 3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; }
+  button { font:inherit; min-height:44px; padding:0 18px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--fg); cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button[data-meshly-pending] { opacity:.55; }
+  button[data-meshly-sent] { outline: 2px solid var(--accent); }
+  ul { padding-left: 1.2rem; margin: 8px 0 0; }
+  input, textarea { font:inherit; width:100%; padding:10px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--fg); }
+  label { display:grid; gap:6px; }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <h1>Hello from your agent 👋</h1>
+    <p class="muted">This page was written by an agent and is shown on your screens. Everything you do here goes back to it.</p>
+  </div>
+
+  <section class="card">
+    <div class="muted">Status</div>
+    <div data-bind="status"></div>
+  </section>
+
+  <section class="card">
+    <div class="muted">Live counter (state pushed by the agent)</div>
+    <div class="count" data-bind="count"></div>
+    <div class="row">
+      <button class="primary" data-action="increment" data-payload='{"by":1}'>+1</button>
+      <button data-action="increment" data-payload='{"by":10}'>+10</button>
+      <button data-action="reset">Reset</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="muted">Things to try</div>
+    <ul data-each="items"><template><li><span data-bind="."></span></li></template></ul>
+  </section>
+
+  <form class="card" data-action="feedback" data-reset>
+    <label>What should your agent build next?
+      <textarea name="idea" rows="3" placeholder="A trip planner, a PR review board…"></textarea>
+    </label>
+    <div class="row" style="margin-top:10px"><button class="primary">Send</button></div>
+  </form>
+
+  <p class="muted">Tip: you can also type to the agent in the bar above.</p>
+</main>
+</body>
+</html>

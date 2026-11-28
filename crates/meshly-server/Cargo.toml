@@ -1,0 +1,28 @@
+[package]
+name = "meshly-server"
+description = "The Meshly local runtime: HTTP API, WebSocket hub and embedded display UI"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+build = "build.rs"
+
+[dependencies]
+meshly-protocol.workspace = true
+meshly-core.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+axum.workspace = true
+futures-util.workspace = true
+tracing.workspace = true
+rust-embed.workspace = true
+mime_guess.workspace = true
+axum-server.workspace = true
+rustls.workspace = true
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"

@@ -1,0 +1,28 @@
+[package]
+name = "meshly-desktop"
+description = "Meshly desktop app"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Abuhurera00/meshly"
+
+# A separate workspace: Tauri needs system WebView libraries that the core
+# Rust workspace (and its CI) should not depend on.
+[workspace]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+meshly-core = { path = "../../../crates/meshly-core" }
+meshly-server = { path = "../../../crates/meshly-server" }
+meshly-protocol = { path = "../../../crates/meshly-protocol" }
+serde_json = "1"
+ureq = { version = "2", features = ["json"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
