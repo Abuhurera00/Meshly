@@ -51,8 +51,14 @@ export function AddScreen(props: { open: boolean; onOpenChange: (open: boolean) 
         {code && (
           <div className="grid justify-items-center gap-4">
             {qr && <img src={qr} alt="Pairing QR code" className="size-60 rounded-lg bg-white p-2" />}
+            <div className="w-full space-y-1 text-center">
+              <div className="text-muted-foreground text-xs">Or open this address on the phone</div>
+              <div className="bg-muted rounded-md px-3 py-2 font-mono text-sm break-all select-all">
+                {code.url.split("#")[0]}
+              </div>
+            </div>
             <div className="text-center">
-              <div className="text-muted-foreground text-xs">Or enter this code</div>
+              <div className="text-muted-foreground text-xs">and enter this code</div>
               <div className="font-mono text-3xl tracking-[0.3em]">{code.code}</div>
               <div className="text-muted-foreground text-xs">Works once, for about {minutes} min</div>
             </div>
