@@ -94,9 +94,12 @@
     @apply border-border outline-ring/50;
   }
   html,
-  body,
+  body {
+    @apply h-full overflow-hidden overscroll-none;
+  }
   #root {
-    @apply h-full;
+    height: var(--app-height, 100dvh);
+    overflow: hidden;
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;

@@ -347,7 +347,7 @@ export function Shell(props: { token: string; display: Display | null; onUnpaire
             <ScreenMenu display={display} conn={conn} onAddScreen={openAdd} onUnpair={props.onUnpaired} />
           </div>
         </aside>
-        <main className="min-w-0 flex-1">
+        <main className="min-w-0 flex-1 overflow-y-auto">
           {pageView ?? (pages.length === 0 && loaded ? <NoPages onAddScreen={openAdd} /> : <NoSelection count={pages.length} />)}
         </main>
         {addDialog}

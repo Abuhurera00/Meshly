@@ -175,6 +175,7 @@ export function PageView(props: {
     try {
       await client.message(page.id, t);
       setText("");
+      requestAnimationFrame(() => window.scrollTo(0, 0));
     } catch (err) {
       props.onError(err);
     } finally {
@@ -225,7 +226,7 @@ export function PageView(props: {
       </header>
 
       <div className="relative flex min-h-0 flex-1">
-        <div className="relative min-w-0 flex-1 bg-white">
+        <div className="bg-background relative min-w-0 flex-1">
           {page ? (
             <iframe
               ref={frame}

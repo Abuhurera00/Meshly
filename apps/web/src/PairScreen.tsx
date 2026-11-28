@@ -53,7 +53,7 @@ export function PairScreen(props: { initialCode: string; onPaired: (token: strin
   }, []);
 
   return (
-    <div className="flex min-h-full flex-col">
+    <div className="flex h-full flex-col overflow-y-auto">
       <header className="flex h-14 items-center px-5 pt-[env(safe-area-inset-top)]">
         <Wordmark />
       </header>
